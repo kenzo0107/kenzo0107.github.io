@@ -4,12 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Soccer Tactics Board</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="./favicon.ico">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script type="module" crossorigin src="/game/soccer-tactics-board/assets/index-DUY_ma8s.js"></script>
+  <link rel="stylesheet" crossorigin href="/game/soccer-tactics-board/assets/index-B-6yymo5.css">
 </head>
 <body>
   <div class="container">
-    <div class="field-container">
+    <div id="fieldContainer" class="field-container">
       <canvas id="field"></canvas>
 
       <div class="top-left-buttons">
@@ -20,6 +22,31 @@
         <button id="menuButton" class="menu-button">
           <i class="fa-solid fa-list"></i>
         </button>
+        <button id="soundToggle" class="menu-button sound-toggle" title="音のオン・オフ"></button>
+        <button id="viewToggle" class="menu-button view-toggle" title="2D / 3D">3D</button>
+        <button id="cameraReset" class="menu-button camera-reset" title="カメラを戻す">
+          <i class="fa-solid fa-video"></i>
+        </button>
+      </div>
+
+      <!-- レッスン再生中: 編集ツールの代わりにタイトルとクイズボタンを出す -->
+      <div id="lessonBar" class="lesson-bar">
+        <i class="fa-solid fa-graduation-cap lesson-bar-icon"></i>
+        <span id="lessonTitle" class="lesson-bar-title"></span>
+        <button id="startQuiz" class="quiz-start-btn">
+          <i class="fa-solid fa-circle-question"></i>
+          <span>クイズ</span>
+        </button>
+      </div>
+
+      <!-- クイズの答え方の見本 (まだ答えを書いていない間だけ表示) -->
+      <div id="quizHint" class="quiz-hint">
+        <div class="quiz-hint-stage">
+          <span class="quiz-hint-ripple"></span>
+          <span class="quiz-hint-trail"></span>
+          <span class="quiz-hint-hand"><i class="fa-solid fa-hand-pointer"></i></span>
+        </div>
+        <span id="quizHintLabel" class="quiz-hint-label"></span>
       </div>
 
 
@@ -73,6 +100,9 @@
         </button>
       </div>
     </div>
+
+    <!-- クイズ出題中はステップ操作バーの代わりにここを表示する (中身は main.ts が描画) -->
+    <div id="quizPanel" class="quiz-panel"></div>
   </div>
 
   <div id="rotationControl" class="rotation-control">
@@ -130,6 +160,5 @@
     </div>
   </div>
 
-  <script type="module" src="js/app.js?v=1.2.0"></script>
 </body>
 </html>

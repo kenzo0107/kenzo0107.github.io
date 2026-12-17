@@ -16,7 +16,7 @@ tags:
 
 選手を配置して動きを 1 ステップずつ保存し、なめらかなアニメーションとして再生できるサッカー作戦盤を作りました。GitHub Pages にもそのまま置ける、ビルド不要の HTML + Pure JavaScript アプリです。
 
-{% linkPreview https://kenzo0107.github.io/soccer-tactics-board/ %}
+{% linkPreview https://kenzo0107.github.io/game/soccer-tactics-board/ %}
 
 リポジトリ: [kenzo0107/soccer-tactics-board](https://github.com/kenzo0107/soccer-tactics-board)
 

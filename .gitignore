@@ -20,5 +20,5 @@ manifest.json
 # _blog/source/ へ移動済みの静的ファイル
 .nojekyll
 ads.txt
-soccer-tactics-board/
+/soccer-tactics-board/
 visual-training.html
