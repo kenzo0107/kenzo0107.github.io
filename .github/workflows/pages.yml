@@ -47,7 +47,11 @@ jobs:
             hexo-db-
 
       - name: Build
-        run: npm run build
+        run: |
+          set -euo pipefail
+          npx hexo generate --force --debug
+          # hexo は途中で処理が止まっても終了コード 0 で終わることがあるため、出力ができたかで成否を判定する
+          test -f public/index.html || { echo "::error::public/index.html が生成されていません"; exit 1; }
         working-directory: _blog
         env:
           TZ: UTC
